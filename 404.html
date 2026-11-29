@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Leymark</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true"></div>
+    <h1>Leymark</h1>
+    <!-- A Leymark QR opened with a plain phone camera lands on /s/<code>. The code is never read, sent or stored here. -->
+    <div id="scan" hidden>
+      <p>This is a Leymark meeting code.</p>
+      <p>Open Leymark on your phone and scan it from the Scan tab. Codes change every few seconds, so ask for a fresh one if this one has expired.</p>
+      <p class="cyan">Leymark is coming soon to Alicante.</p>
+    </div>
+    <div id="lost">
+      <p>Nothing here. <a class="cyan" href="/">Go to the start</a>.</p>
+    </div>
+  </main>
+  <script>
+    if (location.pathname.indexOf('/s/') === 0) {
+      document.getElementById('scan').hidden = false;
+      document.getElementById('lost').hidden = true;
+      history.replaceState(null, '', '/s/');
+    }
+  </script>
+</body>
+</html>
