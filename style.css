@@ -9,3 +9,6 @@ p { font-size: 18px; line-height: 1.5; color: var(--white); margin: 0 0 14px; }
 .quiet { color: var(--muted); font-size: 14px; }
 .cyan { color: var(--cyan); }
 footer { margin-top: 40px; }
+.button { margin-top: 12px; font: inherit; font-size: 17px; color: var(--night900); background: var(--cyan);
+  border: 0; border-radius: 999px; padding: 14px 26px; cursor: pointer; }
+.button:disabled { opacity: .5; cursor: default; }

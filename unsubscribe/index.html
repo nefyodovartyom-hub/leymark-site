@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; connect-src https://uoplnlcfcyfjkgwmdtqc.supabase.co; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Unsubscribe · Leymark</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true"></div>
+    <h1>Leymark</h1>
+    <div id="ask" hidden>
+      <p>Stop the launch emails and delete your sign-up?</p>
+      <p class="quiet">We delete your email, city and answers completely. Nothing is kept.</p>
+      <button id="go" class="button" type="button">Unsubscribe and delete</button>
+    </div>
+    <div id="done" hidden>
+      <p>Done. Your sign-up is deleted and we won't email you.</p>
+      <p class="quiet">If you change your mind, you can sign up again any time.</p>
+    </div>
+    <div id="fail" hidden>
+      <p>Something went wrong on our side.</p>
+      <p class="quiet">Try the link from the email again in a minute, or just reply "stop" to any of our emails.</p>
+    </div>
+    <div id="bad">
+      <p>This unsubscribe link is incomplete.</p>
+      <p class="quiet">Open the link straight from the email, or just reply "stop" to any of our emails.</p>
+    </div>
+  </main>
+  <script>
+    // The link from the email carries ?id=...&t=... . They stay in memory only: the address bar is cleaned at once,
+    // nothing is written to cookies or storage, and nothing is sent until the person presses the button
+    // (mail scanners open links on their own, and they must not unsubscribe anyone).
+    (function () {
+      var API = 'https://uoplnlcfcyfjkgwmdtqc.supabase.co/rest/v1/rpc/landing_unsubscribe';
+      var KEY = 'sb_publishable_Z8jQRR8GGVEDwTuEaI0j6w_3DhmCgOU'; // public by design: it only opens the three landing doors
+      var uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+      var q = new URLSearchParams(location.search);
+      var id = q.get('id'), t = q.get('t');
+      history.replaceState(null, '', '/unsubscribe/');
+      function show(name) {
+        ['ask', 'done', 'fail', 'bad'].forEach(function (n) { document.getElementById(n).hidden = n !== name; });
+      }
+      if (!id || !t || !uuid.test(id) || !uuid.test(t)) { show('bad'); return; }
+      show('ask');
+      var button = document.getElementById('go');
+      button.addEventListener('click', function () {
+        button.disabled = true;
+        fetch(API, {
+          method: 'POST',
+          headers: { apikey: KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_id: id, p_token: t }),
+        }).then(function (res) {
+          // The server answers the same way whether or not the sign-up still existed.
+          show(res.ok ? 'done' : 'fail');
+        }).catch(function () { show('fail'); button.disabled = false; });
+      });
+    })();
+  </script>
+</body>
+</html>
